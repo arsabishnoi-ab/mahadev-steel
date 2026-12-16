@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" role="img" aria-labelledby="t">
+  <title id="t">Mahadev Steel</title>
+  <g fill="#d7262e">
+    <path d="M27 2 L31 10 L27 15 L23 10 Z"/>
+    <path d="M4 58 V18 h9 l14 20 l14 -20 h9 v40 h-9 V33 L27 51 L13 33 v25 Z"/>
+    <path d="M8 18 h2 v40 h-2 Z M44 18 h2 v40 h-2 Z" fill="#fff" opacity=".55"/>
+  </g>
+  <text x="54" y="51" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#d7262e" textLength="104" lengthAdjust="spacingAndGlyphs">ahadev</text>
+  <text x="166" y="51" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#1a1a1a" textLength="90" lengthAdjust="spacingAndGlyphs">Steel</text>
+  <rect x="56" y="56" width="200" height="2" fill="#1a1a1a"/>
+  <rect x="56" y="56" width="104" height="2" fill="#d7262e"/>
+</svg>

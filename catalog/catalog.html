@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <title>Mahadev Steel - Product Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Sans+Kannada:wght@600;700&display=swap">
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #e6e6e6;
+      --accent: #8a8668;
+      --red: #d7262e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      color: var(--ink);
+      background: #777;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    @media screen { .page { margin: 16px auto; box-shadow: 0 6px 24px rgba(0,0,0,.3); } }
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: #fff;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    img { display: block; }
+    .kn { font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif; }
+
+    /* Cover */
+    .cover-photo { position: absolute; inset: 0 0 auto 0; height: 182mm; }
+    .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .cover-photo::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 45%);
+    }
+    .cover-tag {
+      position: absolute; left: 16mm; top: 18mm; z-index: 2; color: #fff;
+      text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 9pt;
+    }
+    .cover-tag strong { display: block; margin-top: 4mm; font-size: 26pt; letter-spacing: 2px; line-height: 1.1; font-weight: 800; }
+    .cover-tag span { display: block; margin-top: 3mm; width: 18mm; height: 1.2mm; background: #fff; }
+    .cover-body { position: absolute; left: 16mm; right: 16mm; top: 192mm; }
+    .cover-brand { display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+    .cover-brand img { width: 92mm; }
+    .cover-brand .kn { font-size: 17pt; color: var(--red); font-weight: 700; }
+    .cover-iso { margin-top: 4mm; font-size: 8.5pt; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+    .cover-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm 6mm; margin: 6mm 0 0; padding: 0; list-style: none; font-size: 8.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+    .cover-list li::before { content: ""; display: inline-block; width: 2mm; height: 2mm; margin-right: 2mm; background: var(--accent); border-radius: 50%; vertical-align: middle; }
+    .cover-strip {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 22mm; padding: 0 16mm;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--ink); color: #fff; font-size: 9pt; font-weight: 500;
+    }
+    .cover-strip b { color: #fff; font-weight: 700; letter-spacing: 1px; }
+    .cover-strip .muted { color: #cfcfcf; font-size: 8pt; max-width: 95mm; text-align: right; }
+
+    /* Inner pages */
+    .head {
+      position: absolute; left: 14mm; right: 14mm; top: 10mm; height: 14mm;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: .4mm solid var(--ink);
+    }
+    .head img { width: 40mm; }
+    .head .cat { font-size: 8.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .head .tel { font-size: 8.5pt; font-weight: 600; }
+    .foot {
+      position: absolute; left: 14mm; right: 14mm; bottom: 8mm; height: 8mm;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: .25mm solid var(--line); font-size: 7.4pt; color: var(--muted);
+    }
+    .foot .num { font-weight: 700; color: var(--ink); }
+    .content { position: absolute; left: 14mm; right: 14mm; top: 30mm; bottom: 20mm; }
+
+    .intro { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8mm; align-items: end; margin-bottom: 6mm; }
+    .intro h2 { margin: 0; font-size: 22pt; line-height: 1.1; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .intro h2::after { content: ""; display: block; width: 16mm; height: 1.1mm; margin-top: 3.5mm; background: var(--ink); }
+    .intro p { margin: 0; color: var(--muted); font-size: 9.2pt; line-height: 1.55; }
+    .intro .count { display: block; margin-top: 2mm; color: var(--accent); font-weight: 700; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; height: 100%; }
+    .feature .grid { height: calc(100% - 38mm); }
+    .feature .grid .tile:first-child { grid-column: span 2; }
+    .grid.odd .tile:last-child { grid-column: span 2; }
+    .tile { position: relative; margin: 0; overflow: hidden; border-radius: 3mm; border: .25mm solid var(--line); background: #f3f3f3; min-height: 0; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; }
+    .tile figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 7mm 4mm 2.6mm;
+      background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,0));
+      color: #fff; font-size: 7.4pt; line-height: 1.35;
+    }
+    .tile figcaption b { display: block; font-size: 6.8pt; letter-spacing: 1.5px; text-transform: uppercase; color: #e9e6d4; }
+
+    /* About page */
+    .about h2 { margin: 0; font-size: 22pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .about h2::after { content: ""; display: block; width: 16mm; height: 1.1mm; margin-top: 3.5mm; background: var(--ink); }
+    .about p { color: var(--muted); font-size: 10pt; line-height: 1.65; margin: 5mm 0 0; }
+    .about-photo { margin-top: 8mm; height: 70mm; border-radius: 3mm; overflow: hidden; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 9mm; }
+    .two-col h3 { margin: 0 0 3mm; font-size: 9.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .toc { margin: 0; padding: 0; list-style: none; font-size: 9.2pt; }
+    .toc li { display: flex; justify-content: space-between; gap: 3mm; padding: 2.1mm 0; border-bottom: .25mm solid var(--line); }
+    .toc li span:last-child { font-weight: 700; }
+    .dealer { margin: 0; padding: 0; list-style: none; font-size: 9.2pt; color: var(--muted); }
+    .dealer li { padding: 2.1mm 0; border-bottom: .25mm solid var(--line); }
+
+    /* Back cover */
+    .back { background: var(--ink); color: #fff; }
+    .back-inner { position: absolute; inset: 0; padding: 24mm 18mm; display: flex; flex-direction: column; }
+    .back .logo-card { align-self: flex-start; padding: 5mm 7mm; background: #fff; border-radius: 3mm; }
+    .back .logo-card img { width: 80mm; }
+    .back .kn { margin-top: 6mm; color: #fff; font-size: 16pt; }
+    .back h2 { margin: 16mm 0 0; font-size: 24pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; line-height: 1.15; }
+    .back h2::after { content: ""; display: block; width: 18mm; height: 1.2mm; margin-top: 4mm; background: var(--accent); }
+    .contact-rows { margin: 10mm 0 0; padding: 0; list-style: none; }
+    .contact-rows li { display: grid; grid-template-columns: 34mm 1fr; padding: 4.2mm 0; border-bottom: .25mm solid #3a3a3a; font-size: 11pt; }
+    .contact-rows li span:first-child { color: var(--accent); font-weight: 700; font-size: 8.5pt; letter-spacing: 2px; text-transform: uppercase; padding-top: .8mm; }
+    .back .bottom { margin-top: auto; font-size: 8.5pt; color: #bdbdbd; line-height: 1.6; }
+    .back .bottom b { color: #fff; }
+    .back-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 12mm; height: 42mm; }
+    .back-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 2mm; }
+  </style>
+</head>
+<body>
+  <div id="book"></div>
+  <script src="../js/gallery.js"></script>
+  <script>
+  (function () {
+    var data = window.GALLERY;
+    var cats = data.categories;
+    var phone = "70236 55339 | 90364 53729";
+    var address = "223, BDA 2nd Stage, Girinagar Main Road, 60 Feet Road, Avalahalli, Bengaluru 560085";
+    var intro = {
+      stair: "Stainless steel stair railings with round and square pipes, horizontal rods or vertical balusters, made to fit straight, dog-leg, curved and spiral staircases.",
+      glass: "SS glass railing and frameless glass railing with spigots, standoffs and clamps. Choose SS, wood, black or PVD gold handrails to match your interiors.",
+      balcony: "Glass and stainless steel balcony railings for house fronts, apartments and terraces.",
+      wood: "SS with wood and SS wood baluster railings: steel rods and glass paired with wood finish posts and handrails.",
+      gates: "Stainless steel main gates and sliding gates with wood finish panels, perforated sheets and laser-cut designs.",
+      grills: "SS safety doors, window grills and balcony grills, with laser-cut panels and wood finish options.",
+      partitions: "PVD gold partitions, decorative screens and glass shower enclosures for interiors.",
+      fittings: "Glass railing fittings, balusters, posts, spigots and Fundermax sheets. Dealers and stockists of SS 304, 202, 316 and Jindal SS pipes.",
+      nameplates: "Stainless steel name plates for homes and offices, cut and finished to order in Bangalore."
+    };
+    var book = document.getElementById("book");
+    var pageNo = 0;
+    var tocEntries = [];
+
+    function el(html) {
+      var t = document.createElement("template");
+      t.innerHTML = html.trim();
+      return t.content.firstChild;
+    }
+    function img(id) { return "img/" + id + ".jpg"; }
+    function code(id) { return /^\d+$/.test(id) ? id : id.toUpperCase(); }
+    function tile(p) {
+      return '<figure class="tile"><img src="' + img(p.id) + '" alt=""><figcaption><b>Design ' + code(p.id) + "</b>" + p.alt + "</figcaption></figure>";
+    }
+    function inner(catLabel, body, extraClass) {
+      pageNo++;
+      var page = el(
+        '<section class="page ' + (extraClass || "") + '">' +
+          '<header class="head"><img src="../assets/logo.png" alt="Mahadev Steel"><span class="cat">' + catLabel + '</span><span class="tel">' + phone + "</span></header>" +
+          '<div class="content">' + body + "</div>" +
+          '<footer class="foot"><span>' + address + '</span><span class="num">' + String(pageNo).padStart(2, "0") + "</span></footer>" +
+        "</section>"
+      );
+      book.appendChild(page);
+      return page;
+    }
+
+    /* Cover */
+    pageNo++;
+    book.appendChild(el(
+      '<section class="page cover">' +
+        '<div class="cover-photo"><img src="' + img("c1") + '" alt=""></div>' +
+        '<div class="cover-tag">Bangalore<strong>Product<br>Catalog</strong><span></span></div>' +
+        '<div class="cover-body">' +
+          '<div class="cover-brand"><img src="../assets/logo.png" alt="Mahadev Steel"><span class="kn">ಮಹಾದೇವ್ ಸ್ಟೀಲ್</span></div>' +
+          '<div class="cover-iso">ISO : 9001 2018 Certificate Company</div>' +
+          '<ul class="cover-list">' +
+            ["SS Hand Railing", "SS Glass Railing", "Frameless Glass Railing", "SS Wooden Railing", "PVD Gold Railing", "SS Gates &amp; Grills", "SS Furniture", "Kitchen Basket", "Name Plate", "UPVC Window", "SS Sheet &amp; Rod", "SS Pipe &amp; Fittings"]
+              .map(function (s) { return "<li>" + s + "</li>"; }).join("") +
+          "</ul>" +
+        "</div>" +
+        '<div class="cover-strip"><span><b>Manohar</b> &nbsp; ' + phone + '</span><span class="muted">' + address + "</span></div>" +
+      "</section>"
+    ));
+
+    /* About + contents (filled after pages are counted) */
+    var aboutPage = inner("About us",
+      '<div class="about">' +
+        "<h2>About Mahadev Steel</h2>" +
+        "<p>Mahadev Steel is a stainless steel railing and fabrication shop at 223, BDA 2nd Stage, Girinagar Main Road, 60 Feet Road, Avalahalli, BSK 3rd Stage, Bengaluru. We manufacture all kinds of stainless steel railing, glass railing, SS gates, grills, name plates and interior decorative items.</p>" +
+        "<p>We are dealers and stockists of stainless steel in 304, 202 and 316 grades, Jindal SS pipes, SS fittings and all materials. This catalog shows real jobs from our work. Call or WhatsApp us with the design number for a quote.</p>" +
+        '<div class="about-photo"><img src="' + img("18") + '" alt=""></div>' +
+        '<div class="two-col"><div><h3>Contents</h3><ul class="toc" id="toc"></ul></div>' +
+        '<div><h3>Dealers &amp; stockists</h3><ul class="dealer"><li>Stainless steel 304, 202, 316</li><li>Jindal SS pipes</li><li>SS fittings &amp; all materials</li><li>SS sheet &amp; rod</li><li>Fundermax sheet</li></ul></div></div>' +
+      "</div>");
+
+    /* Category pages */
+    Object.keys(cats).forEach(function (key) {
+      var photos = data.photos.filter(function (p) { return p.cat === key; });
+      if (!photos.length) return;
+      var wideIdx = photos.findIndex(function (p) { return p.shape === "wide"; });
+      if (wideIdx > 0) photos.unshift(photos.splice(wideIdx, 1)[0]);
+      tocEntries.push({ label: cats[key], page: pageNo + 1 });
+      var first = photos.slice(0, 5);
+      var firstRows = 1 + Math.ceil((first.length - 1) / 2);
+      var firstTemplate = "1.25fr" + " 1fr".repeat(firstRows - 1);
+      inner(cats[key],
+        '<div class="intro"><h2>' + cats[key] + '</h2><p>' + intro[key] + '<span class="count">' + photos.length + " designs</span></p></div>" +
+        '<div class="grid' + ((first.length - 1) % 2 ? " odd" : "") + '" style="grid-template-rows:' + firstTemplate + '">' + first.map(tile).join("") + "</div>", "feature");
+      var rest = photos.slice(5);
+      var pages = Math.ceil(rest.length / 6);
+      for (var pg = 0, start = 0; pg < pages; pg++) {
+        var size = Math.ceil((rest.length - start) / (pages - pg));
+        var chunk = rest.slice(start, start + size);
+        start += size;
+        inner(cats[key], '<div class="grid' + (chunk.length % 2 ? " odd" : "") + '" style="grid-template-rows:repeat(' + Math.ceil(chunk.length / 2) + ',1fr)">' + chunk.map(tile).join("") + "</div>");
+      }
+    });
+
+    aboutPage.querySelector("#toc").innerHTML = tocEntries.map(function (t) {
+      return "<li><span>" + t.label + "</span><span>" + String(t.page).padStart(2, "0") + "</span></li>";
+    }).join("");
+
+    /* Back cover */
+    book.appendChild(el(
+      '<section class="page back"><div class="back-inner">' +
+        '<div class="logo-card"><img src="../assets/logo.png" alt="Mahadev Steel"></div>' +
+        '<div class="kn">ಮಹಾದೇವ್ ಸ್ಟೀಲ್</div>' +
+        "<h2>Call us for railing,<br>gates and grills</h2>" +
+        '<ul class="contact-rows">' +
+          "<li><span>Contact</span><span>Manohar</span></li>" +
+          "<li><span>Mobile</span><span>70236 55339 &nbsp;|&nbsp; 90364 53729</span></li>" +
+          "<li><span>PhonePe</span><span>70236 55339</span></li>" +
+          "<li><span>Email</span><span>beniwalmanohar1989@gmail.com</span></li>" +
+          "<li><span>Address</span><span>" + address + "</span></li>" +
+        "</ul>" +
+        '<div class="back-photos"><img src="' + img("02") + '" alt=""><img src="' + img("62") + '" alt=""><img src="' + img("19") + '" alt=""></div>' +
+        '<div class="bottom"><b>ISO : 9001 2018 Certificate Company</b><br>Mfg: all kinds of stainless steel railing, glass railing, SS gate, grill, name plate and all interior decorative items.</div>' +
+      "</div></section>"
+    ));
+    document.body.dataset.ready = "1";
+  })();
+  </script>
+</body>
+</html>

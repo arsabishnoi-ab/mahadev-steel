@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /tools/
+Disallow: /source-photos/
+
+Sitemap: https://mahadevsteel.in/sitemap.xml

@@ -1,0 +1,11 @@
+{
+  "name": "Mahadev Steel - SS & Glass Railing, Bangalore",
+  "short_name": "Mahadev Steel",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
